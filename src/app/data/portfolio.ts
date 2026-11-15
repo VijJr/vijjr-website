@@ -184,7 +184,8 @@ export const DISCIPLINES: DisciplineInfo[] = [
 /* ------------------------------------------------------------------ */
 
 const vimeoThumb = (slug: string) => `https://i.vimeocdn.com/video/${slug}-d_1280x720`;
-const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+// Not every upload gets a maxresdefault; pass 'hq720' when it 404s.
+const ytThumb = (id: string, size = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
 const WIX = 'https://vijjr04.wixsite.com/deeper-understanding/post';
 
 export const WORK: Work[] = [
@@ -377,6 +378,28 @@ export const WORK: Work[] = [
     ],
     stack: ['Unity', 'C#', 'Game design', 'Level systems'],
     links: [{ label: 'Play in browser', url: 'https://vijjr.itch.io/zelda-nes-recreation' }],
+  },
+  {
+    id: 'build-system',
+    primary: 'games',
+    type: 'project',
+    kind: 'Systems demo',
+    title: 'Advanced build system',
+    subtitle: 'Roblox · Luau',
+    period: '2026',
+    summary: 'A full building system with materials, roof variants and walls that join cleanly at any angle, set in a procedurally generated world with custom lighting.',
+    highlights: [
+      'Build system with material selection, deletion, and multiple roof variants.',
+      'Wall edge filling that closes the seam between walls joined at any angle.',
+      'Variable grid settings with a live grid overlay, and a categorized item UI.',
+      'Snapping abstracted into the system, so new snappable items integrate with no code.',
+      'Doors and windows that snap to structures and open up the wall behind them for access.',
+      'Procedurally generated map populated with trees, bushes, and rocks, with tuned lighting and atmosphere.',
+      'Blended player animations that hinge the character to look where the camera is looking.',
+    ],
+    stack: ['Luau', 'Building systems', 'Grid snapping', 'Procedural generation', 'Lighting', 'Animation blending'],
+    links: [{ label: 'Watch', url: 'https://www.youtube.com/watch?v=M8cgZJDeZfs' }],
+    media: [{ kind: 'youtube', id: 'M8cgZJDeZfs', title: 'Advanced build system', thumb: ytThumb('M8cgZJDeZfs', 'hq720') }],
   },
   {
     id: 'fps-framework',
