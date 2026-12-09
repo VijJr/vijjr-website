@@ -1,6 +1,6 @@
 <header class="wrap about-hero">
   <p class="label reveal">About</p>
-  <h1 class="display-2 reveal" style="--i: 1">One engineer, three disciplines.</h1>
+  <h1 class="display-2 reveal" style="--i: 1">Seeking new challenges</h1>
   <div class="bio reveal" style="--i: 2">
     <p *ngFor="let para of profile.bio">{{ para }}</p>
   </div>
@@ -12,7 +12,7 @@
   <div class="edu">
     <dl class="facts">
       <div><dt class="label">Degree</dt><dd>{{ profile.degree }}</dd></div>
-      <div><dt class="label">GPA</dt><dd class="big">{{ profile.gpa }}</dd></div>
+      <div><dt class="label">GPA</dt><dd>{{ profile.gpa }}</dd></div>
       <div><dt class="label">Graduation</dt><dd>{{ profile.graduation }}</dd></div>
       <div><dt class="label">Campus</dt><dd>{{ profile.campus }}</dd></div>
     </dl>
@@ -30,7 +30,7 @@
     </thead>
     <tbody>
       <tr *ngFor="let c of courses">
-        <td class="mono muted hide-sm code-col">{{ c.code || '—' }}</td>
+        <td class="mono muted hide-sm code-col">{{ c.code }}</td>
         <td>{{ c.name }}</td>
         <td class="hide-sm"><span class="glyphs"><app-glyph *ngFor="let d of c.disciplines" [d]="d" [size]="10"></app-glyph></span></td>
         <td class="num mono" [class.muted]="c.grade === 'In progress'">{{ c.grade }}</td>

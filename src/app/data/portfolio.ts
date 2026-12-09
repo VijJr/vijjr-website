@@ -7,15 +7,16 @@
 export type Discipline = 'software' | 'games' | 'robotics';
 export type Shape = 'circle' | 'square' | 'triangle';
 
-export interface Stat { value: string; label: string; }
 export interface Link { label: string; url: string; }
 
 export interface Media {
-  kind: 'youtube' | 'vimeo';
-  id: string;
+  kind: 'youtube' | 'vimeo' | 'image';
+  id?: string;            // video id (unused for images)
   hash?: string;          // Vimeo unlisted-video hash
-  title: string;
-  thumb: string;
+  title: string;          // caption
+  thumb: string;          // video poster, or the image itself for kind 'image'
+  alt?: string;           // image description for screen readers
+  ratio?: string;         // CSS aspect-ratio, default '16 / 9'; taller-than-wide media sit side by side at a fixed height
 }
 
 export interface Work {
@@ -35,7 +36,6 @@ export interface Work {
   highlights: string[];
   highlightsLabel?: string;
   stack: string[];
-  stats?: Stat[];
   links?: Link[];
   media?: Media[];
   sections?: { title: string; items: string[] }[];
@@ -51,15 +51,13 @@ export interface DisciplineInfo {
   name: string;
   short: string;
   shape: Shape;
-  phrase: string;
   lede: string;
   statement: string;
-  stats: Stat[];
   toolkit: { group: string; items: string[] }[];
   cvNote?: string;
 }
 
-export interface Course { code?: string; name: string; grade: string; disciplines: Discipline[]; }
+export interface Course { code: string; name: string; grade: string; disciplines: Discipline[]; }
 export interface Honor { date: string; name: string; }
 export interface Recognition { name: string; detail: string; year?: string; image?: string; }
 export interface Activity { role: string; org: string; period: string; detail: string; workId?: string; discipline?: Discipline; }
@@ -73,7 +71,7 @@ export const PROFILE = {
   name: 'Vijay Ravi',
   school: 'University of Michigan',
   campus: 'Ann Arbor, MI',
-  degree: 'B.S.E. Computer Science & Robotics',
+  degree: 'BSE CS and BSE ROB',
   gpa: '3.81',
   graduation: 'Expected May 2027',
   email: 'vijjr@umich.edu',
@@ -83,18 +81,10 @@ export const PROFILE = {
   youtube: 'https://www.youtube.com/channel/UCB9liPZa5oAvcG1cUfEQ-8A',
   resume: 'assets/VIJAY_RAVI_RESUME.pdf',
   bio: [
-    'I study Computer Science and Robotics at the University of Michigan. I’ve shipped platform features at Siemens over two internships, built multiplayer systems for Roblox titles with 10M+ visits, and lead a computer-vision research team.',
-    'The three feed each other: the networking that keeps multiplayer servers honest shaped how I build microservices, and the math that aims a turret is the same math that finds a pedestrian in a camera frame.',
+    'I study Computer Science and Robotics at the University of Michigan. I’ve shipped platform features at Siemens over two internships, built multiplayer systems for Roblox titles with 10M+ visits, and I’m constantly getting better.',
   ],
   interests: ['Rock climbing', 'Basketball', 'Carnatic violin', 'Guitar', 'Trumpet', 'Cross country', 'Weightlifting', 'Volleyball'],
 };
-
-export const HOME_STATS: Stat[] = [
-  { value: '2×', label: 'SWE internships at Siemens' },
-  { value: '10M+', label: 'Player visits on games I engineered for' },
-  { value: '3', label: 'Computer-vision research labs' },
-  { value: '3.81', label: 'GPA, James B. Angell Scholar' },
-];
 
 /* ------------------------------------------------------------------ */
 /* Disciplines                                                        */
@@ -108,16 +98,9 @@ export const DISCIPLINES: DisciplineInfo[] = [
     name: 'Software Engineering',
     short: 'Software',
     shape: 'circle',
-    phrase: 'software that ships',
     lede: 'Production full-stack at enterprise.',
     statement:
       'Two internships at Siemens shipping framework features that every Teamcenter application inherits, and a nonprofit platform I architected from an empty repo before the AI era.',
-    stats: [
-      { value: '2×', label: 'Siemens SWE internships' },
-      { value: '−75%', label: 'Initial page-load API calls' },
-      { value: '4', label: 'App teams on my LLM orchestrator' },
-      { value: '200+', label: 'Users on the Helivox platform' },
-    ],
     toolkit: [
       { group: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'C++', 'C', 'C#', 'Python', 'SQL', 'Lua', 'Shell'] },
       { group: 'Frameworks', items: ['React', 'Angular', 'Node.js', 'Spring Boot'] },
@@ -134,16 +117,9 @@ export const DISCIPLINES: DisciplineInfo[] = [
     name: 'Game Development',
     short: 'Games',
     shape: 'square',
-    phrase: 'games people play',
     lede: 'Multiplayer games that scale for real players.',
     statement:
       'Multiplayer games that scale for real players. Networking, persistence and security for Roblox titles with 10M+ combined visits, combat systems, and Unity work in C#.',
-    stats: [
-      { value: '10M+', label: 'Player visits' },
-      { value: '~1,000', label: 'Peak concurrent players' },
-      { value: '10+', label: 'Games architected' },
-      { value: '2', label: 'Engines: Roblox and Unity' },
-    ],
     toolkit: [
       { group: 'Languages', items: ['Luau', 'C#', 'TypeScript'] },
       { group: 'Engines', items: ['Roblox Studio', 'Unity'] },
@@ -159,16 +135,9 @@ export const DISCIPLINES: DisciplineInfo[] = [
     name: 'Robotics',
     short: 'Robotics',
     shape: 'triangle',
-    phrase: 'robots that see',
     lede: 'Perception research and hardware.',
     statement:
       'Computer-vision research across three labs, autonomous payload drops at M-Fly, and hardware I have been building since high school.',
-    stats: [
-      { value: '3', label: 'Research labs' },
-      { value: '100+', label: 'Glioblastoma slides modeled' },
-      { value: '10,000+', label: 'Camera-failure samples evaluated' },
-      { value: '100+ ft', label: 'Onboard detection altitude' },
-    ],
     toolkit: [
       { group: 'Perception', items: ['PyTorch', 'OpenCV', 'NumPy', 'YOLO', 'ResNet', 'U-Net', 'Slideflow'] },
       { group: 'Systems', items: ['Robot operating systems', 'Feedback control', 'Edge inference', 'Serial & radio links'] },
@@ -184,7 +153,7 @@ export const DISCIPLINES: DisciplineInfo[] = [
 /* ------------------------------------------------------------------ */
 
 const vimeoThumb = (slug: string) => `https://i.vimeocdn.com/video/${slug}-d_1280x720`;
-// Not every upload gets a maxresdefault; pass 'hq720' when it 404s.
+// Not every upload gets a maxresdefault; pass 'hq720' (or 'hqdefault') when it 404s.
 const ytThumb = (id: string, size = 'maxresdefault') => `https://i.ytimg.com/vi/${id}/${size}.jpg`;
 const WIX = 'https://vijjr04.wixsite.com/deeper-understanding/post';
 
@@ -208,11 +177,6 @@ export const WORK: Work[] = [
       'Wrote and shipped server-side POM queries that gather and filter Teamcenter business objects, with lookup caching.',
     ],
     stack: ['React', 'TypeScript', 'C++', 'C', 'MySQL', 'Microservices', 'LLM tooling', 'Agile'],
-    stats: [
-      { value: '4', label: 'App teams adopted the orchestrator' },
-      { value: '5 → 1', label: 'Render cycles per context switch' },
-      { value: '3 → 1', label: 'Markdown renderers consolidated' },
-    ],
     featured: true,
   },
   {
@@ -232,11 +196,6 @@ export const WORK: Work[] = [
       'Partnered with 3 teams and 2 product owners through product demos to consolidate and deliver on technical requirements.',
     ],
     stack: ['React', 'C++', 'C', 'MySQL', 'Jest', 'Jenkins', 'Agile'],
-    stats: [
-      { value: '−75%', label: 'Initial page-load API calls' },
-      { value: '2', label: 'New server endpoints' },
-      { value: 'Every', label: 'App in the product line' },
-    ],
   },
   {
     id: 'helivox',
@@ -257,11 +216,6 @@ export const WORK: Work[] = [
       'Trained team members to manage and develop the site with Git source control.',
     ],
     stack: ['Java', 'Spring Boot', 'Angular', 'TypeScript', 'Firebase', 'Apache Spark', 'Kubernetes', 'GCP', 'Git'],
-    stats: [
-      { value: '200+', label: 'Users' },
-      { value: '100+', label: 'Configurable components' },
-      { value: '5', label: 'Staff roles with scoped access' },
-    ],
     links: [
       { label: 'Live site', url: 'https://legacy.helivox.com/' },
       { label: 'Admin demo', url: 'https://youtu.be/0SNHHDkTCNE' },
@@ -284,11 +238,6 @@ export const WORK: Work[] = [
       'Published the analysis with interactive Plotly visualizations and a written report.',
     ],
     stack: ['Python', 'pandas', 'scikit-learn', 'Plotly', 'Jupyter'],
-    stats: [
-      { value: '83,782', label: 'Recipes' },
-      { value: '731,927', label: 'Ratings' },
-      { value: 'A+', label: 'Course grade' },
-    ],
     links: [{ label: 'Code & report', url: 'https://github.com/VijJr/foods-ML' }],
   },
   {
@@ -328,11 +277,6 @@ export const WORK: Work[] = [
     ],
     stack: ['Luau', 'Roblox Studio', 'React', 'Networking', 'Data persistence', 'State machines'],
     showTitles: true,
-    stats: [
-      { value: '10M+', label: 'Player visits' },
-      { value: '~1,000', label: 'Peak concurrent players' },
-      { value: '10+', label: 'Games' },
-    ],
     featured: true,
   },
   {
@@ -378,6 +322,25 @@ export const WORK: Work[] = [
     ],
     stack: ['Unity', 'C#', 'Game design', 'Level systems'],
     links: [{ label: 'Play in browser', url: 'https://vijjr.itch.io/zelda-nes-recreation' }],
+  },
+  {
+    id: 'signal-lost-terrain',
+    primary: 'games',
+    type: 'project',
+    kind: 'Systems demo',
+    title: 'Procedural terrain',
+    subtitle: 'Signal Lost 2.0 · Roblox · Luau',
+    period: '2026',
+    summary: 'Procedurally generated terrain for Signal Lost 2.0, a Roblox title in development at NROMM Studios.',
+    highlights: [
+      'Generates the game’s terrain procedurally, then populates it with trees and foliage under fog and atmospheric lighting.',
+    ],
+    stack: ['Luau', 'Roblox Studio', 'Procedural generation', 'Terrain'],
+    links: [
+      { label: 'Watch', url: 'https://youtu.be/XcwowYLur_U' },
+      { label: 'Game page', url: 'https://www.roblox.com/games/118693189286589/Signal-Lost-2-0' },
+    ],
+    media: [{ kind: 'youtube', id: 'XcwowYLur_U', title: 'Signal Lost 2.0 procedural terrain', thumb: ytThumb('XcwowYLur_U', 'hqdefault') }],
   },
   {
     id: 'build-system',
@@ -540,10 +503,6 @@ export const WORK: Work[] = [
       'Ran multiple iteration cycles to refine and tune the models for accuracy and robustness.',
     ],
     stack: ['Python', 'PyTorch', 'Slideflow', 'ResNet', 'U-Net', 'BayesPrism', 'WGCNA'],
-    stats: [
-      { value: '100+', label: 'Whole-slide images' },
-      { value: '4', label: 'Researchers led' },
-    ],
     featured: true,
   },
   {
@@ -585,7 +544,6 @@ export const WORK: Work[] = [
       'Generated training data with OpenCV and NumPy transformations, and tuned the CNN’s hyperparameters for speed and accuracy at 100+ feet above the ground.',
     ],
     stack: ['Python', 'PyTorch', 'OpenCV', 'NumPy', 'Edge inference'],
-    stats: [{ value: '100+ ft', label: 'Detection altitude' }],
   },
   {
     id: 'wayne-state-av',
@@ -604,10 +562,6 @@ export const WORK: Work[] = [
       'Evaluated varying architectures built on OpenCV, reaching ~80% accuracy on generic failure classification across 10,000+ samples.',
     ],
     stack: ['Python', 'OpenCV', 'NumPy'],
-    stats: [
-      { value: '~80%', label: 'Failure-classification accuracy' },
-      { value: '10,000+', label: 'Samples' },
-    ],
   },
   {
     id: 'ballbot',
@@ -617,14 +571,27 @@ export const WORK: Work[] = [
     title: 'Ballbot',
     subtitle: 'ROB 311 · Robot design',
     period: 'Fall 2026',
-    status: 'In progress',
-    summary: 'An R2-D2-style robot that balances and drives on top of a basketball using three omni-wheels.',
+    status: '1st place',
+    summary: 'A robot that balances and drives on top of a basketball using three omni-wheels. Built with Alyaan Damani, it won first place in the class competition.',
+    context:
+      'The class competition scored each ballbot on balancing and driving across four tests: pure balancing, balancing under disturbances, driving and tracking a square, and a pure speed run.',
     highlights: [
-      'Body rides a basketball on three omni-wheels spaced 120° apart.',
-      'Maps desired body motion to individual wheel torques through the three-wheel kinematic model.',
-      'Closes the loop on IMU tilt so the robot stays upright while it moves.',
+      'Fabricated all core components of the bot with laser cutters and 3D printers.',
+      'Balancing was fully autonomous: a Raspberry Pi Pico read the onboard IMU and ran the control systems, all coded in Python.',
+      'Built separate balance and velocity controllers and tuned them with PID control.',
+      'Sampled the IMU at high frequency and low-pass filtered the readings, with deadbands and error windows on the controllers.',
+      'Interfaced a Bluetooth PS4 controller for drive commands.',
+      'Mapped desired body motion to individual wheel torques through the kinematic model for three omni-wheels spaced 120° apart.',
     ],
-    stack: ['Feedback control', 'IMU', 'Omni-wheel kinematics', 'Embedded'],
+    stack: ['Python', 'Raspberry Pi Pico', 'PID control', 'IMU', 'Low-pass filtering', 'Omni-wheel kinematics', 'Bluetooth', 'Laser cutting', '3D printing'],
+    media: [
+      { kind: 'youtube', id: 'l_x8bWgKBV4', title: 'Ballbot balancing sample', thumb: ytThumb('l_x8bWgKBV4', 'oar2'), ratio: '9 / 16' },
+      {
+        kind: 'image', title: 'With Alyaan Damani after taking first place', ratio: '3 / 4',
+        thumb: 'assets/work/ballbot-first-place.jpg',
+        alt: 'Vijay Ravi and Alyaan Damani holding the ballbot, its basketball and their first-place ribbons.',
+      },
+    ],
   },
   {
     id: 'laser-pointer',
@@ -738,13 +705,13 @@ export const COURSES: Course[] = [
   { code: 'EECS 484', name: 'Database Management Systems', grade: 'A-', disciplines: ['software'] },
   { code: 'EECS 489', name: 'Computer Networks', grade: 'A', disciplines: ['software', 'games'] },
   { code: 'EECS 398', name: 'Practical Data Science', grade: 'A+', disciplines: ['software'] },
-  { name: 'Linear Algebra', grade: 'A-', disciplines: ['software', 'games', 'robotics'] },
+  { code: 'MATH 214', name: 'Linear Algebra', grade: 'A-', disciplines: ['software', 'games', 'robotics'] },
   { code: 'EECS 494', name: 'Computer Game Design & Development', grade: 'In progress', disciplines: ['games'] },
   { code: 'EECS 442', name: 'Computer Vision', grade: 'A', disciplines: ['software', 'games', 'robotics'] },
   { code: 'ROB 320', name: 'Robot Operating Systems', grade: 'A', disciplines: ['robotics'] },
   { code: 'ROB 311', name: 'How to Build Robots and Make Them Move', grade: 'In progress', disciplines: ['robotics'] },
-  { name: 'Self-Driving Cars', grade: 'In progress', disciplines: ['robotics'] },
-  { name: 'Robotic Controls', grade: 'In progress', disciplines: ['robotics'] },
+  { code: 'ROB 535', name: 'Self-Driving Cars', grade: 'In progress', disciplines: ['robotics'] },
+  { code: 'ROB 314', name: 'Robotic Controls', grade: 'In progress', disciplines: ['robotics'] },
 ];
 
 export const HONORS: Honor[] = [

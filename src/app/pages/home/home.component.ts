@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DISCIPLINES, Discipline, DisciplineInfo, HOME_STATS, PROFILE, WORK, Work, workFor } from '../../data/portfolio';
+import { DISCIPLINES, Discipline, PROFILE, WORK, Work, workFor } from '../../data/portfolio';
 
 @Component({
   selector: 'app-home',
@@ -8,16 +8,12 @@ import { DISCIPLINES, Discipline, DisciplineInfo, HOME_STATS, PROFILE, WORK, Wor
 })
 export class HomeComponent {
   readonly profile = PROFILE;
-  readonly stats = HOME_STATS;
   readonly disciplines = DISCIPLINES;
   readonly work = WORK;
   readonly featured = this.interleaveFeatured();
 
-  /** Discipline under the pointer in the hero or index; dims unrelated points on the map. */
+  /** Discipline under the pointer in the index; dims unrelated points on the map. */
   highlight: Discipline | null = null;
-
-  phraseHead(d: DisciplineInfo): string { return d.phrase.split(' ')[0]; }
-  phraseTail(d: DisciplineInfo): string { return d.phrase.split(' ').slice(1).join(' '); }
 
   /** Featured work ordered Software, Games, Robotics, Software, ... so the grid reads evenly. */
   private interleaveFeatured(): Work[] {

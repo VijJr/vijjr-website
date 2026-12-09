@@ -26,16 +26,7 @@
     </div>
   </header>
 
-  <div class="wrap" *ngIf="work.stats?.length">
-    <div class="stats">
-      <div class="stat" *ngFor="let s of work.stats">
-        <span class="stat-value">{{ s.value }}</span>
-        <span class="stat-label">{{ s.label }}</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap media-grid" *ngIf="work.media?.length">
+  <div class="wrap media-grid" [class.tall]="tallMedia" *ngIf="work.media?.length">
     <app-media-embed *ngFor="let m of work.media" [media]="m"></app-media-embed>
   </div>
 

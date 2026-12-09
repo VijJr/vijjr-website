@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import {
   DisciplineInfo, SHIPPED_TITLES, TITLES_AS_OF, Work, discipline, workById, workCode, workFor,
 } from '../../data/portfolio';
+import { isTall } from '../../shared/media-embed/media-embed.component';
 
 @Component({
   selector: 'app-work-detail',
@@ -18,6 +19,7 @@ export class WorkDetailComponent implements OnDestroy {
   disciplines: DisciplineInfo[] = [];
   prev?: Work;
   next?: Work;
+  tallMedia = false;
 
   readonly titles = SHIPPED_TITLES;
   readonly titlesAsOf = TITLES_AS_OF;
@@ -52,6 +54,7 @@ export class WorkDetailComponent implements OnDestroy {
     this.disciplines = [work.primary, ...(work.also ?? [])].map(discipline);
     this.prev = siblings[i - 1];
     this.next = siblings[i + 1];
+    this.tallMedia = (work.media ?? []).some(isTall);
     this.title.setTitle(`${work.title} · Vijay Ravi`);
   }
 }
